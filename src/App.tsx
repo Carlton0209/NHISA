@@ -31,7 +31,7 @@ function resolve(path: string) {
 }
 
 export default function App() {
-  const { path, section } = useRoute();
+  const { path, section, visit } = useRoute();
   // Every page re-renders in a new language as soon as it's picked.
   const language = useLanguage();
   const { title, page } = resolve(path);
@@ -53,6 +53,23 @@ export default function App() {
     document.title = title ? `${title} | NHISA` : `NHISA · ${t('Newhouse International Student Association')}`;
   }, [title, language]);
 
+  // A link to the address already showing (the section you arrived at, then scrolled away from)
+  // fires no hashchange, so scroll to its section here.
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      const link = (event.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#/"]');
+      if (!link || link.getAttribute('href') !== window.location.hash) return;
+      const section = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('section');
+      const target = section ? document.getElementById(section) : null;
+      if (!target) return;
+      event.preventDefault();
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, []);
+
   // Only a new page or section moves the reader; a new language leaves them where they are.
   useEffect(() => {
     const target = section ? document.getElementById(section) : null;
@@ -72,7 +89,7 @@ export default function App() {
     // A new page (the router has already reset the scroll): move focus to its
     // heading for screen readers.
     document.querySelector<HTMLElement>('[data-page-title]')?.focus({ preventScroll: true });
-  }, [path, section]);
+  }, [path, section, visit]);
 
   return (
     <div className="min-h-screen">

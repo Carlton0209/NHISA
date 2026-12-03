@@ -1,9 +1,9 @@
 import PageShell from '../components/PageShell';
-import { SectionList } from '../components/Resources';
+import { SectionList, countResources } from '../components/Resources';
 import { CAMPUS_SECTIONS } from '../content/campus';
 import { t } from '../lib/i18n';
 
-const TOTAL = CAMPUS_SECTIONS.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.ids.length, 0), 0);
+const TOTAL = CAMPUS_SECTIONS.reduce((n, s) => n + countResources(s), 0);
 
 export default function Campus({ path }: { path: string }) {
   return (

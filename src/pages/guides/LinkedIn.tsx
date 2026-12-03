@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import CopyButton from '../../components/CopyButton';
+import { PromptCard } from '../../components/Samples';
 import Topic, { PointList } from '../../components/Topic';
 import { LINKEDIN } from '../../content/guides';
 import { t } from '../../lib/i18n';
@@ -43,37 +43,18 @@ export default function LinkedIn() {
 
       <Topic
         id="prompts"
-        title={t('AI prompts')}
+        title={t('AI prompt')}
         intro={
           <>
-            <p>{t('Paste these into an AI tool and fill in the brackets.')}</p>
+            <p>{t('Paste this into an AI tool and fill in the brackets.')}</p>
             <p className="t-meta mt-4 italic">{t('Leave out sensitive personal details, and check what the AI writes.')}</p>
           </>
         }
       >
         <div className="space-y-6">
-          {LINKEDIN.prompts.map((prompt) => {
-            const fields = prompt.fields.map((field) => t(field));
-            const text = [t(prompt.body), '', ...fields].join('\n');
-            return (
-              <figure key={prompt.title} className="panel">
-                <figcaption className="flex flex-wrap items-center justify-between gap-4">
-                  <h3 className="text-[1.0625rem] font-semibold text-white">{t(prompt.title)}</h3>
-                  <CopyButton text={text} label={t('Copy prompt')} />
-                </figcaption>
-                <blockquote className="mt-5 rounded-xl bg-white/[0.04] p-5 leading-relaxed text-white/80">
-                  <p>{t(prompt.body)}</p>
-                  <p className="mt-4 text-sm text-white/55">
-                    {fields.map((field) => (
-                      <span key={field} className="block">
-                        {field}
-                      </span>
-                    ))}
-                  </p>
-                </blockquote>
-              </figure>
-            );
-          })}
+          {LINKEDIN.prompts.map((prompt) => (
+            <PromptCard key={prompt.title} prompt={prompt} />
+          ))}
         </div>
       </Topic>
     </div>

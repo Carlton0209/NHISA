@@ -2,7 +2,15 @@ import { useEffect, useRef, useState } from 'react';
 import { flushSync } from 'react-dom';
 import { transitionPage } from './interactions';
 
-export type Route = { path: string; section: string | null };
+export type Route = {
+  path: string;
+  section: string | null;
+  /**
+   * Counts address changes. The jump pills rewrite the address without a route change, so a later
+   * link back to the section the route still names changes nothing else; this still moves the reader.
+   */
+  visit: number;
+};
 
 // Addresses from the earlier site, so shared links keep working.
 const LEGACY: [RegExp, string][] = [
@@ -16,7 +24,7 @@ const LEGACY: [RegExp, string][] = [
 ];
 
 // Hash routes keep deep links working on GitHub Pages without rewrites.
-function read(): Route {
+function read(): Omit<Route, 'visit'> {
   const [raw, query = ''] = window.location.hash.replace(/^#/, '').split('?');
   const path = raw.replace(/\/+$/, '') || '/';
   for (const [pattern, target] of LEGACY) {
@@ -32,12 +40,12 @@ function read(): Route {
 }
 
 export function useRoute() {
-  const [route, setRoute] = useState(read);
+  const [route, setRoute] = useState<Route>(() => ({ ...read(), visit: 0 }));
   const current = useRef(route);
 
   useEffect(() => {
     const onChange = () => {
-      const next = read();
+      const next = { ...read(), visit: current.current.visit + 1 };
       const samePage = next.path === current.current.path;
       current.current = next;
       if (samePage) {

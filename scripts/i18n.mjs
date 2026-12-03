@@ -22,6 +22,8 @@ const SETTINGS = new Set([
   'id', 'ids', 'url', 'path', 'src', 'position', 'shape', 'slug', 'kind', 'tone', 'field', 'style', 'href', 'signupUrl',
   'linkedin', 'photo', 'date', 'chatDate', 'email', 'instagram', 'joinForm',
 ]);
+// Messages students copy and send as they are, so they stay in English on every language.
+const KEPT_ENGLISH = new Set(['sample']);
 // Text fields of the tables at the top of components.
 const TEXT_FIELDS = new Set(['label', 'title', 'body', 'action', 'alt', 'sentence']);
 // Words that stay as they are in every language.
@@ -102,7 +104,7 @@ for (const file of files(SRC)) {
         const name = ts.isPropertyAssignment(parent) && parent.name === node;
         const code = ts.isCallExpression(parent) || ts.isNewExpression(parent) || ts.isBinaryExpression(parent) || ts.isElementAccessExpression(parent);
         const key = field(node);
-        if (!name && !code && !SETTINGS.has(key)) add(text, `${rel} · ${key}`);
+        if (!name && !code && !SETTINGS.has(key) && !KEPT_ENGLISH.has(key)) add(text, `${rel} · ${key}`);
       } else if (value) {
         const key = parent.name.getText(source);
         const owner = table(node);

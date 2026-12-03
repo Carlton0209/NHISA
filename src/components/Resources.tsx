@@ -1,9 +1,10 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { resource } from '../content/resources';
-import type { Resource, Section } from '../content/types';
+import type { ResourceGroup, Resource, Section } from '../content/types';
 import { href, newTab } from '../lib/router';
 import { plural, t } from '../lib/i18n';
 import Topic, { PointList } from './Topic';
+import { ExampleCard, PromptCard } from './Samples';
 import { SECTION_PHOTOS } from '../content/photos';
 
 const host = (url: string) => new URL(url).hostname.replace(/^www\./, '');
@@ -135,6 +136,169 @@ export function ResourceList({ ids, intros, ordered = false }: { ids: string[]; 
   );
 }
 
+const dot = <span className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]" aria-hidden="true" />;
+
+/** An example table, e.g. an application log. On phones each row becomes a short labelled list. */
+function ExampleTable({ table }: { table: NonNullable<ResourceGroup['table']> }) {
+  const columns = table.columns.map((column) => t(column));
+  return (
+    <div className="rounded-2xl bg-[var(--surface)] p-2 sm:p-3">
+      <table className="hidden w-full text-left text-[0.9375rem] sm:table">
+        <thead>
+          <tr>
+            {columns.map((column) => (
+              <th key={column} scope="col" className="t-meta px-3 py-2.5 font-medium">{column}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {table.rows.map((row) => (
+            <tr key={row.join()} className="border-t border-white/10 align-top">
+              {row.map((cell, index) => (
+                <td key={index} className={`px-3 py-3 [text-wrap:pretty] ${index === 0 ? 'font-medium text-white' : 'text-white/75'}`}>{t(cell)}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <ul className="divide-y divide-white/10 sm:hidden">
+        {table.rows.map((row) => (
+          <li key={row.join()} className="p-4">
+            <dl className="grid grid-cols-[7.5rem_1fr] gap-x-3 gap-y-1.5 text-[0.9375rem]">
+              {row.map((cell, index) => (
+                <div key={index} className="contents">
+                  <dt className="t-meta pt-0.5">{columns[index]}</dt>
+                  <dd className={index === 0 ? 'font-medium text-white' : 'text-white/75'}>{t(cell)}</dd>
+                </div>
+              ))}
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+/** What a group holds, in reading order: steps, resources, advice, actions, a prompt, a table, examples, then optional tools. */
+function GroupContent({ group, inStep = false }: { group: ResourceGroup; inStep?: boolean }) {
+  return (
+    <div className="space-y-4">
+      {group.steps && (
+        <ol className="space-y-2">
+          {group.steps.map((step, index) => (
+            <li key={step} className="flex items-baseline gap-5 rounded-2xl bg-[var(--surface)] px-6 py-4">
+              <span className="tnum w-5 shrink-0 text-sm font-semibold text-accent">{index + 1}</span>
+              <span className="text-white/80">{t(step)}</span>
+            </li>
+          ))}
+        </ol>
+      )}
+      {group.ids && <ResourceList ids={group.ids} intros={group.intros} ordered={group.ordered} />}
+      {group.points && (
+        <ul className="space-y-2 rounded-2xl bg-[var(--surface)] p-6">
+          {group.points.map((point) => (
+            <li key={point} className="t-body flex gap-3">
+              {dot}
+              {t(point)}
+            </li>
+          ))}
+        </ul>
+      )}
+      {group.actions && (
+        <ul className="space-y-2">
+          {group.actions.map((action) => (
+            <li key={action.text} className="flex flex-col gap-4 rounded-2xl border border-accent/40 p-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+              <span>
+                <span className="t-meta block !text-[var(--accent)]">{t('To do')}</span>
+                <span className="mt-1 block font-medium text-white">{t(action.text)}</span>
+              </span>
+              {action.link?.url && (
+                <a href={action.link.url} {...newTab(action.link.url)} className="glass-button shrink-0 gap-1 self-start px-3.5 py-1.5 sm:self-center">
+                  {t(action.link.label)}
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                  <span className="sr-only">{t('(opens in a new tab)')}</span>
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {group.notes && (
+        <div className="space-y-2 rounded-2xl border border-white/10 px-5 py-4">
+          {group.notes.map((note) => {
+            const target = note.link && (note.link.path ? href(note.link.path) : note.link.url!);
+            return (
+              <p key={note.text} className="t-body">
+                {t(note.text)}
+                {note.link && target && (
+                  <>
+                    {' '}
+                    <a href={target} {...newTab(target)} className="inline-flex items-center gap-1 font-medium text-white underline decoration-1 underline-offset-4 hover:decoration-2">
+                      {t(note.link.label)}
+                      <ArrowRight size={14} aria-hidden="true" />
+                    </a>
+                  </>
+                )}
+              </p>
+            );
+          })}
+        </div>
+      )}
+      {group.prompt && <PromptCard prompt={group.prompt} folded={inStep} />}
+      {group.table && <ExampleTable table={group.table} />}
+      {group.examples?.map((example) => <ExampleCard key={example.title} example={example} />)}
+      {group.optional && (
+        <div className="pt-2">
+          <p className="t-meta">{t('Optional tool')}</p>
+          <ResourceList ids={group.optional} />
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** One block of a section: its title and line, then its content. */
+function GroupBlock({ group }: { group: ResourceGroup }) {
+  return (
+    <div>
+      {group.title && <h3 className="mb-4 text-[var(--step-lead)] font-medium">{t(group.title)}</h3>}
+      {group.intro && <p className="t-body -mt-1 mb-5">{t(group.intro)}</p>}
+      <GroupContent group={group} />
+    </div>
+  );
+}
+
+/** Groups done in order: a numbered marker per step, joined by a line, with the step's action as its heading. */
+function StepGroups({ groups }: { groups: ResourceGroup[] }) {
+  return (
+    <ol>
+      {groups.map((group, index) => (
+        <li key={group.title ?? index} className="relative grid grid-cols-[2.25rem_1fr] gap-x-4 pb-14 last:pb-0 sm:grid-cols-[2.75rem_1fr] sm:gap-x-6">
+          {index < groups.length - 1 && (
+            <span aria-hidden="true" className="absolute bottom-0 left-[1.125rem] top-12 w-px bg-white/15 sm:left-[1.375rem]" />
+          )}
+          <span aria-hidden="true" className="tnum flex h-9 w-9 items-center justify-center rounded-full border border-accent/50 font-semibold text-accent sm:h-11 sm:w-11">
+            {index + 1}
+          </span>
+          <div className="min-w-0 pt-1 sm:pt-2">
+            {group.title && <h3 className="text-[var(--step-lead)] font-medium leading-tight text-white">{t(group.title)}</h3>}
+            {group.intro && <p className="t-body mt-2">{t(group.intro)}</p>}
+            <div className="mt-5">
+              <GroupContent group={group} inStep />
+            </div>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+/** Every resource id a group lists, optional tools included. */
+export const groupIds = (group: ResourceGroup) => [...(group.ids ?? []), ...(group.optional ?? [])];
+
+/** How many resource rows a section lists. */
+export const countResources = (section: Section) => section.groups.reduce((n, g) => n + groupIds(g).length, 0);
+
 /** Titled sections (Campus Resources, Career Hub), each with its resource lists. */
 export function SectionList({ sections, numbered = false }: { sections: Section[]; numbered?: boolean }) {
   return (
@@ -146,19 +310,20 @@ export function SectionList({ sections, numbered = false }: { sections: Section[
           title={t(section.title)}
           intro={t(section.intro)}
           aside={section.aside && <AsideResource id={section.aside} />}
-          meta={plural(section.groups.reduce((n, g) => n + g.ids.length, 0), { one: '{n} resource', other: '{n} resources' })}
+          meta={plural(countResources(section), { one: '{n} resource', other: '{n} resources' })}
           step={numbered ? { index: index + 1, total: sections.length } : undefined}
           photo={SECTION_PHOTOS[section.id]}
         >
-          <div className="space-y-14">
-            {section.groups.map((group, groupIndex) => (
-              <div key={group.title ?? groupIndex}>
-                {group.title && <h3 className="mb-4 text-[var(--step-lead)] font-medium">{t(group.title)}</h3>}
-                <ResourceList ids={group.ids} intros={group.intros} ordered={group.ordered} />
-              </div>
-            ))}
-            {section.tips && <PointList items={section.tips} />}
-          </div>
+          {section.stepped ? (
+            <StepGroups groups={section.groups} />
+          ) : (
+            <div className="space-y-14">
+              {section.groups.map((group, groupIndex) => (
+                <GroupBlock key={group.title ?? groupIndex} group={group} />
+              ))}
+              {section.tips && <PointList items={section.tips} />}
+            </div>
+          )}
         </Topic>
       ))}
     </div>

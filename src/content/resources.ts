@@ -24,6 +24,24 @@ export const RESOURCES = {
     category: 'Career services',
     url: 'https://careerservices.syr.edu/',
   },
+  'resume-worksheet': {
+    name: 'Role-to-evidence worksheet',
+    intro: 'In Part 01 of the Résumé & Cover Letter Toolkit: each requirement, your evidence and a result.',
+    category: 'Guides & toolkits',
+    url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.mhqc3ji1jgqf',
+    hideInLibrary: true,
+  },
+  'resume-tailoring': {
+    name: 'Résumé & Cover Letter Toolkit',
+    intro: 'Part 03 shows bullets that prove impact; Part 04 covers the cover letter.',
+    category: 'Guides & toolkits',
+    url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit',
+    links: [
+      { label: 'Part 03: Bullets', url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.hielpa91f65h' },
+      { label: 'Part 04: Cover letter', url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.g2dz61g03wbm' },
+    ],
+    hideInLibrary: true,
+  },
   'su-resume': {
     name: 'Create a Résumé & Cover Letter',
     intro: 'Guides and templates from Career Services.',
@@ -120,16 +138,22 @@ export const RESOURCES = {
     path: '/career-hub/email-signature',
   },
   'ai-prompts': {
-    name: 'AI prompts for your profile and job descriptions',
-    intro: 'One for your LinkedIn profile, one for reading a job description.',
+    name: 'AI prompt for your LinkedIn profile',
+    intro: 'Draft a headline and About section from your résumé, without inventing anything.',
     category: 'Guides & toolkits',
-    path: '/career-hub/linkedin',
+    path: '/career-hub/linkedin?section=prompts',
+  },
+  'jd-prompt': {
+    name: 'AI prompt to analyze a job’s requirements',
+    intro: 'Find what a job description asks for most, and what your résumé should show.',
+    category: 'Guides & toolkits',
+    path: '/career-hub?section=applications',
   },
   'guide-networking': {
-    name: 'Networking & outreach tips',
+    name: 'LinkedIn: Networking & outreach',
     intro: 'Start close, personalize, ask to learn, stay in touch.',
     category: 'Guides & toolkits',
-    path: '/career-hub/linkedin',
+    path: '/career-hub/linkedin?section=networking',
   },
   playbook: {
     name: 'The Job Search Playbook',
@@ -150,6 +174,24 @@ export const RESOURCES = {
     category: 'Guides & toolkits',
     url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.xz9939ik7j5n',
   },
+  'resume-template': {
+    name: 'Bullet-Point Résumé Template',
+    intro: 'A Google Doc with Education, Experience, Activities and Skills. Make your own copy and swap in your details.',
+    category: 'Guides & toolkits',
+    url: 'https://docs.google.com/document/d/1nlD4BGOyKF2vnC1Zhcbd8_jvkRRmIw-OAa-tT0MSCj0/copy',
+    links: [
+      { label: 'Make a copy', url: 'https://docs.google.com/document/d/1nlD4BGOyKF2vnC1Zhcbd8_jvkRRmIw-OAa-tT0MSCj0/copy' },
+      { label: 'Harvard’s page', url: 'https://careerservices.fas.harvard.edu/resources/bullet-point-resume-template/' },
+    ],
+    note: 'From Harvard’s Mignone Center for Career Success.',
+  },
+  'cdc-sample-resume': {
+    name: 'Newhouse Sample Résumé',
+    intro: 'A finished one-page résumé from a Newhouse advertising student, with ten notes on why it works.',
+    category: 'Career services',
+    url: 'https://resources.newhouse.syr.edu/cdc/wp-content/uploads/sites/5/2026/09/Sofia-Smith-Resume-Template-Website-Version.pdf',
+    note: 'A PDF from the Newhouse Career Development Center, to read as a model.',
+  },
   'resume-toolkit': {
     name: 'Résumé & Cover Letter Toolkit',
     intro: 'Résumé structure, action verbs and cover letters, with examples.',
@@ -164,11 +206,26 @@ export const RESOURCES = {
   },
 
   // ---------- AI & practice tools ----------
-  gemini: {
-    name: 'Gemini for Students',
-    intro: 'Google’s AI for résumés, interview practice and career ideas. Eligible students get a free year of AI Pro.',
+  'ai-tools': {
+    name: 'AI Tools & Student Access',
+    intro: 'Compare Gemini, ChatGPT, and Claude. See which tools you can access through Syracuse, how to check student offers, and how to request Claude Code.',
     category: 'AI & practice tools',
-    url: 'https://gemini.google/students/',
+    path: '/career-hub/ai-tools',
+    links: [{ label: 'Compare tools and access', path: '/career-hub/ai-tools' }],
+  },
+  'interview-prep': {
+    name: 'Interview & Professional Outreach Toolkit',
+    intro: 'Parts 01–03: research, “Tell me about yourself” and STAR stories.',
+    category: 'Guides & toolkits',
+    url: 'https://docs.google.com/document/d/1IQ1jwa-Nu8zZEHobZ5wt5b672_elTzLRhySQK3UIb9M/edit#heading=h.ktbkg3ughfp',
+    hideInLibrary: true,
+  },
+  'outreach-toolkit': {
+    name: 'Interview & Professional Outreach Toolkit',
+    intro: 'Part 07: what makes a networking email work, with a rewritten example.',
+    category: 'Guides & toolkits',
+    url: 'https://docs.google.com/document/d/1IQ1jwa-Nu8zZEHobZ5wt5b672_elTzLRhySQK3UIb9M/edit#heading=h.lz25mzv4hy40',
+    hideInLibrary: true,
   },
   yoodli: {
     name: 'Yoodli',
@@ -181,7 +238,7 @@ export const RESOURCES = {
     intro: 'Live transcripts and summaries of coffee chats and interviews.',
     category: 'AI & practice tools',
     url: 'https://otter.ai/',
-    note: 'Ask before you record.',
+    note: 'Ask the other person for consent before you record.',
   },
   'word-cloud': {
     name: 'Free Word Cloud Generator',

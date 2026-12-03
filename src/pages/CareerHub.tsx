@@ -1,17 +1,18 @@
 import PageShell from '../components/PageShell';
-import { SectionList } from '../components/Resources';
+import { SectionList, groupIds } from '../components/Resources';
 import { CAREER_STEPS } from '../content/careerHub';
 import { DEVICES, type Device } from '../content/email';
-import { GUIDES } from '../content/guides';
+import { AI_TOOLS, GUIDES } from '../content/guides';
 import { t } from '../lib/i18n';
 import LinkedIn from './guides/LinkedIn';
 import Handshake from './guides/Handshake';
+import AiTools from './guides/AiTools';
 import { DeviceSteps, EmailSignature, SignatureSample } from './guides/EmailSignature';
 
-const TOTAL = new Set(CAREER_STEPS.flatMap((s) => s.groups.flatMap((g) => g.ids))).size;
+const TOTAL = new Set(CAREER_STEPS.flatMap((s) => s.groups.flatMap(groupIds))).size;
 
 // The Career Hub step each guide belongs to, for its back link.
-const GUIDE_STEP: Record<string, string> = { linkedin: 'profile', handshake: 'opportunities', 'email-signature': 'profile' };
+const GUIDE_STEP: Record<string, string> = { 'ai-tools': 'explore', linkedin: 'profile', handshake: 'opportunities', 'email-signature': 'profile' };
 
 export function careerHubTitle(path: string) {
   const [, , slug, sub] = path.split('/');
@@ -68,10 +69,13 @@ export default function CareerHub({ path }: { path: string }) {
     linkedin: <LinkedIn />,
     handshake: <Handshake />,
     'email-signature': <EmailSignature />,
+    'ai-tools': <AiTools />,
   };
+  // The AI tools page compares three tools, so it gets pills to jump between them.
+  const jump = guide.slug === 'ai-tools' ? AI_TOOLS.map((tool) => ({ id: tool.id, label: t(tool.title) })) : undefined;
 
   return (
-    <PageShell path={path} title={t(guide.title)} intro={t(guide.intro)} back={back}>
+    <PageShell path={path} title={t(guide.title)} intro={t(guide.intro)} back={back} jump={jump}>
       {pages[guide.slug]}
     </PageShell>
   );
