@@ -21,6 +21,7 @@ const LEGACY: [RegExp, string][] = [
   [/^\/school(\/.*)?$/, '/campus'],
   [/^\/visa$/, '/campus?section=international'],
   [/^\/(photo-wall|community)$/, '/alumni'],
+  [/^\/career-access$/, '/resource-library'],
 ];
 
 // Hash routes keep deep links working on GitHub Pages without rewrites.
@@ -29,7 +30,8 @@ function read(): Omit<Route, 'visit'> {
   const path = raw.replace(/\/+$/, '') || '/';
   for (const [pattern, target] of LEGACY) {
     if (pattern.test(path)) {
-      window.history.replaceState(null, '', `#${path.replace(pattern, target)}`);
+      const next = path.replace(pattern, target);
+      window.history.replaceState(null, '', `#${next}${query && !next.includes('?') ? `?${query}` : ''}`);
       return read();
     }
   }

@@ -26,14 +26,14 @@ The structure follows the NHISA site brief: three modules (international student
 | `#/` | The campus photo turning from autumn to winter as you scroll, a pinboard of NHISA photos behind “Find your moment.”, a short statement of what NHISA is, the five sections as a poster list, one chapter per module, who runs NHISA, a closing call to the Career Hub, and “Say hello.”, comments anyone can read and post |
 | `#/campus` | Campus Resources: Academic & Advising, International Student Resources, Student Life & Support, Study Abroad & Study Away |
 | `#/career-hub` | Career Hub: the job search in six steps, from Explore & Plan to Networking & Outreach |
-| `#/career-hub/linkedin`, `/handshake`, `/email-signature` | Long-form guides; Email Signature has `/laptop`, `/phone` and `/sample` |
-| `#/career-access` | The resource library: three common starting points, then every resource, searchable and filterable by category |
+| `#/career-hub/linkedin`, `/handshake`, `/email-signature`, `/ai-tools` | Long-form guides; Email Signature has `/laptop`, `/phone` and `/sample` |
+| `#/resource-library` | Resource Library: three common starting points, then every resource, searchable and filterable by what students are trying to do |
 | `#/alumni` | Alumni Connections: photo wall with an industry filter, stories and advice, events and coffee chats; each person has `#/alumni/<id>` |
 | `#/about` | Mission, team, get involved, contact |
 | `#/wall` | The full photo wall: every festival photo and up to 60 approved visitor photos, on a board as tall as they need |
 | `#/wall/review` | The review desk: officers approve the photos visitors send to the homepage wall and take down comments (not in the navigation; see Photo wall and Comments) |
 
-Routes are URL fragments, so deep links work under the GitHub Pages project path without rewrites. `?section=<id>` jumps to a section, e.g. `#/career-hub?section=interviews`. Addresses from the earlier site (`#/job/…`, `#/school/…`, `#/visa`, `#/photo-wall`, `#/community`) redirect to their new homes.
+Routes are URL fragments, so deep links work under the GitHub Pages project path without rewrites. `?section=<id>` jumps to a section, e.g. `#/career-hub?section=interviews`. Addresses from the earlier site (`#/job/…`, `#/school/…`, `#/visa`, `#/photo-wall`, `#/community`, `#/career-access`) redirect to their new homes.
 
 The navigation is a transparent glass bar at the top right, with the language button beside it (see Languages). It hides while you scroll down and switches to dark text over light sections; when a language's section names don't fit, they move into the menu. The footer builds the NHISA wordmark from five blocks, one per section colour, and keeps the small line drawing on a ground line (Common App).
 
@@ -119,7 +119,7 @@ The rules live in `supabase/comments.sql`: after setting up the photo wall, run 
 
 The logo is NHISA's own, Shared Stretch: an N drawn with two strokes that run side by side through the middle, the time we share. The header and footer draw it inline (`src/components/Brand.tsx`), in black and white only: white on dark grounds, black on light ones. The browser tab and home-screen icons (`public/favicon.svg`, `favicon.ico`, `apple-touch-icon.png`) use its heavier small-size cut, white on a black tile. The full kit, usage guide and the script that draws it are in `brand/` (start with `brand/README.md`). The homepage still cuts one photograph to Syracuse University's Block S (`BLOCK_S_CLIP`); university marks belong to Syracuse University and are not covered by this repository's code.
 
-Text is set in General Sans (Fontshare). Each section has its own colour, used for its homepage chapter and its page header (`CHAPTERS` in `src/content/site.ts`): Campus Resources pale blue, Career Hub deep indigo, Career Access periwinkle, Alumni Connections slate, About Us grey. Everything else sits on the dark night ground, with glass reserved for the navigation and buttons.
+Text is set in General Sans (Fontshare). Each section has its own colour, used for its homepage chapter and its page header (`CHAPTERS` in `src/content/site.ts`): Campus Resources pale blue, Career Hub deep indigo, Resource Library periwinkle, Alumni Connections slate, About Us grey. Everything else sits on the dark night ground, with glass reserved for the navigation and buttons.
 
 ## Photographs
 

@@ -4,7 +4,7 @@ import SiteFooter from './components/SiteFooter';
 import Home from './pages/Home';
 import Campus from './pages/Campus';
 import CareerHub, { careerHubTitle } from './pages/CareerHub';
-import CareerAccess from './pages/CareerAccess';
+import ResourceLibrary from './pages/ResourceLibrary';
 import Alumni, { alumniTitle } from './pages/Alumni';
 import About from './pages/About';
 import Wall from './pages/Wall';
@@ -19,7 +19,7 @@ function resolve(path: string) {
   switch (section) {
     case '/campus': return { title: t('Campus Resources'), page: <Campus path={path} /> };
     case '/career-hub': return { title: careerHubTitle(path), page: <CareerHub path={path} /> };
-    case '/career-access': return { title: t('Career Access'), page: <CareerAccess path={path} /> };
+    case '/resource-library': return { title: t('Resource Library'), page: <ResourceLibrary path={path} /> };
     case '/alumni': return { title: alumniTitle(path), page: <Alumni path={path} /> };
     case '/about': return { title: t('About Us'), page: <About path={path} /> };
     case '/wall':

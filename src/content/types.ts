@@ -1,12 +1,15 @@
 /** One button of a resource: an external site (url) or a page on this site (path). */
 export type Link = { label: string; url?: string; path?: string };
 
+/** What a student is trying to do; each resource sits under its main use. */
 export type Category =
-  | 'Career services'
+  | 'Career advising'
   | 'Job & internship search'
-  | 'Guides & toolkits'
+  | 'Applications & interviews'
+  | 'Profiles & networking'
+  | 'Professional development'
   | 'AI & practice tools'
-  | 'International students'
+  | 'International student support'
   | 'Academics'
   | 'Research'
   | 'Production & tech'
@@ -25,7 +28,7 @@ export type Resource = {
   /** Several destinations for one resource, e.g. CAGE policies, training, reserve. */
   links?: Link[];
   note?: string;
-  /** Left out of the Career Access library when another resource there already covers it. */
+  /** Left out of the Resource Library when another resource there already covers it. */
   hideInLibrary?: boolean;
 };
 

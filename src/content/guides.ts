@@ -188,7 +188,7 @@ export const AI_TOOLS: AiTool[] = [
     id: 'gemini',
     title: 'Gemini',
     intro: 'Google’s AI assistant. Syracuse gives you one way in; Google offers students another.',
-    photo: 'studios',
+    photo: 'hall-sunset',
     checked: '2026-12-03',
     bestFor: [
       {
@@ -240,7 +240,7 @@ export const AI_TOOLS: AiTool[] = [
     id: 'chatgpt',
     title: 'ChatGPT',
     intro: 'OpenAI’s AI assistant, on your own personal account.',
-    photo: 'bird',
+    photo: 'holden',
     checked: '2026-12-03',
     bestFor: [
       {
@@ -278,7 +278,7 @@ export const AI_TOOLS: AiTool[] = [
     id: 'claude',
     title: 'Claude / Claude Code',
     intro: 'Anthropic’s AI assistant, free for every Syracuse student. Claude Chat is for ideas and writing; Claude Code works on code.',
-    photo: 'crouse',
+    photo: 'eggers-lincoln',
     checked: '2026-12-03',
     bestFor: [
       { label: 'Claude Chat', points: ['Brainstorming ideas and getting feedback on cover letters, emails and other writing.'] },

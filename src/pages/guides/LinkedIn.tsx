@@ -9,7 +9,7 @@ export default function LinkedIn() {
     <div className="space-y-28 sm:space-y-36">
       <Topic
         id="start"
-        photo="studios"
+        photo="nh3-wall"
         title={t('Why is LinkedIn important?')}
         intro={
           <>
@@ -33,11 +33,11 @@ export default function LinkedIn() {
         </ol>
       </Topic>
 
-      <Topic id="profile" photo="school" title={t('Profile optimization')} intro={t('Show who you are, what you can do and where you’re headed.')}>
+      <Topic id="profile" photo="nh1" title={t('Profile optimization')} intro={t('Show who you are, what you can do and where you’re headed.')}>
         <PointList items={LINKEDIN.profile} />
       </Topic>
 
-      <Topic id="networking" photo="quad" title={t('Networking & outreach')} intro={t('Build real connections and keep them going.')}>
+      <Topic id="networking" photo="einhorn-path" title={t('Networking & outreach')} intro={t('Build real connections and keep them going.')}>
         <PointList items={LINKEDIN.networking} />
       </Topic>
 

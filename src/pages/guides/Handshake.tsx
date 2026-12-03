@@ -26,7 +26,7 @@ export default function Handshake() {
     <div className="space-y-28 sm:space-y-36">
       <Topic
         id="why"
-        photo="quad"
+        photo="nh3-waverly"
         title={t('Why Handshake?')}
         intro={
           <>
@@ -49,11 +49,11 @@ export default function Handshake() {
         </dl>
       </Topic>
 
-      <Topic id="first-steps" photo="hall" title={t('First steps')} intro={t('Set up your account.')}>
+      <Topic id="first-steps" photo="smith" title={t('First steps')} intro={t('Set up your account.')}>
         <Steps items={HANDSHAKE.firstSteps} />
       </Topic>
 
-      <Topic id="next-steps" photo="crouse" title={t('Make the platform work for you')} intro={t('Let the right jobs come to you.')}>
+      <Topic id="next-steps" photo="tolley" title={t('Make the platform work for you')} intro={t('Let the right jobs come to you.')}>
         <Steps items={HANDSHAKE.nextSteps} />
       </Topic>
 

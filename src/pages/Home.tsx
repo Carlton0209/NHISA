@@ -8,18 +8,15 @@ import { CAREER_STEPS } from '../content/careerHub';
 import { RESOURCES } from '../content/resources';
 import type { Resource } from '../content/types';
 import { AUDIENCES, CHAPTERS, MISSION, MODULES } from '../content/site';
+import { PHOTOS, type PhotoKey } from '../content/photos';
 import { href } from '../lib/router';
 import { t } from '../lib/i18n';
 import heroAutumn from '../assets/hero-autumn.webp';
 import heroWinter from '../assets/hero-winter.webp';
-import hallOfLanguages from '../assets/found/hall-of-languages.webp';
-import newhouseStudios from '../assets/found/newhouse-2-studios.webp';
-import birdLibrary from '../assets/found/bird-library.webp';
-import shawQuad from '../assets/found/shaw-quad.webp';
 import newhouseSchool from '../assets/found/newhouse-school.webp';
 import crouseCollege from '../assets/found/crouse-college.webp';
 
-// What the Career Access library lists.
+// What the Resource Library lists.
 const RESOURCE_COUNT = Object.values(RESOURCES as Record<string, Resource>).filter((item) => !item.hideInLibrary).length;
 
 // The poster list: each section as one giant line, with its one fact.
@@ -27,46 +24,18 @@ const poster = (id: string) =>
   ({
     campus: t('{n} areas of campus life', { n: CAMPUS_SECTIONS.length }),
     'career-hub': t('{n} steps to an offer', { n: CAREER_STEPS.length }),
-    'career-access': t('{n} resources, searchable', { n: RESOURCE_COUNT }),
+    'resource-library': t('{n} resources, searchable', { n: RESOURCE_COUNT }),
     alumni: t('Coffee chats and stories'),
     about: t('Mission, team, how to join'),
   })[id];
 
 // One chapter per module, each with a real picture of the campus. The composition
 // alternates so no two chapters in a row look alike.
-const SHOWCASE: { id: string; layout: 'right' | 'left' | 'wide'; src: string; position: string; alt: string; sentence: string }[] = [
-  {
-    id: 'campus',
-    layout: 'right',
-    src: hallOfLanguages,
-    position: '50% 40%',
-    alt: 'The Hall of Languages, Syracuse University’s first building, seen across the lawn',
-    sentence: 'Advising, visas, student life and study away.',
-  },
-  {
-    id: 'career-hub',
-    layout: 'wide',
-    src: newhouseStudios,
-    position: '40% 50%',
-    alt: 'The glass front of the Dick Clark Studios in Newhouse 2',
-    sentence: 'Six steps from LinkedIn profile to thank-you email.',
-  },
-  {
-    id: 'career-access',
-    layout: 'left',
-    src: birdLibrary,
-    position: '50% 8%',
-    alt: 'Bird Library, Syracuse University’s main library',
-    sentence: 'All {n} resources, searchable.',
-  },
-  {
-    id: 'alumni',
-    layout: 'wide',
-    src: shawQuad,
-    position: '45% 50%',
-    alt: 'Students and alumni gathered under a tent on the Shaw Quad',
-    sentence: 'What alumni and professionals learned, over coffee.',
-  },
+const SHOWCASE: { id: string; layout: 'right' | 'left' | 'wide'; photo: PhotoKey; sentence: string }[] = [
+  { id: 'campus', layout: 'right', photo: 'lyman', sentence: 'Advising, visas, student life and study away.' },
+  { id: 'career-hub', layout: 'wide', photo: 'nh3-wall-crouse', sentence: 'Six steps from LinkedIn profile to thank-you email.' },
+  { id: 'resource-library', layout: 'left', photo: 'carnegie-spring', sentence: 'All {n} resources, searchable.' },
+  { id: 'alumni', layout: 'wide', photo: 'nh-plaza', sentence: 'What alumni and professionals learned, over coffee.' },
 ];
 
 const title = (id: string) => MODULES.find((m) => m.id === id)!;
@@ -153,7 +122,7 @@ export default function Home() {
           );
           const picture = (className: string) => (
             <div className={`pic-in overflow-hidden rounded-[1.25rem] ${className}`}>
-              <img src={chapter.src} alt={t(chapter.alt)} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: chapter.position }} />
+              <img src={PHOTOS[chapter.photo].src} alt={t(PHOTOS[chapter.photo].alt)} loading="lazy" className="h-full w-full object-cover" style={{ objectPosition: PHOTOS[chapter.photo].position }} />
             </div>
           );
           const close = (className: string) => (

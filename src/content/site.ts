@@ -53,10 +53,10 @@ export const MODULES: { id: string; title: string; short: string; path: string; 
     summary: 'The job search step by step, from LinkedIn to the thank-you email.',
   },
   {
-    id: 'career-access',
-    title: 'Career Access',
+    id: 'resource-library',
+    title: 'Resource Library',
     short: 'Library',
-    path: '/career-access',
+    path: '/resource-library',
     tone: 'violet',
     summary: 'Every resource on NHISA, searchable.',
   },
@@ -85,7 +85,7 @@ export const MODULES: { id: string; title: string; short: string; path: string; 
 export const CHAPTERS: Record<string, { field: string; light: boolean }> = {
   campus: { field: 'field-campus', light: true },
   'career-hub': { field: 'field-careers', light: false },
-  'career-access': { field: 'field-library', light: true },
+  'resource-library': { field: 'field-library', light: true },
   alumni: { field: 'field-alumni', light: false },
   about: { field: 'field-about', light: true },
 };

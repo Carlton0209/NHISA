@@ -10,7 +10,7 @@ export default function Campus({ path }: { path: string }) {
     <PageShell
       path={path}
       title={t('Everything on campus')}
-      intro={t('Advising, visas, student life and study away, each with a line on why it matters.')}
+      intro={t('Advising, research, production gear, visas, student life and study away, each with a line on why it matters.')}
       meta={t('{sections} sections · {resources} resources', { sections: CAMPUS_SECTIONS.length, resources: TOTAL })}
       jump={CAMPUS_SECTIONS.map((section) => ({ id: section.id, label: t(section.title) }))}
     >

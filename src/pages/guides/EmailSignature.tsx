@@ -31,14 +31,14 @@ export function EmailSignature() {
     <div className="space-y-28 sm:space-y-36">
       <Topic
         id="why"
-        photo="hall"
+        photo="menschel"
         title={t('Why use an email signature?')}
         intro={t('People see who you are and how to reach you at a glance.')}
       >
         <SignaturePreview caption={t('A finished signature at the end of an email.')} />
       </Topic>
 
-      <Topic id="how" photo="school" title={t('How to create an email signature?')} intro={t('Pick your device.')}>
+      <Topic id="how" photo="shaffer-grove" title={t('How to create an email signature?')} intro={t('Pick your device.')}>
         <div className="grid gap-5 md:grid-cols-2">
           <PixelCard path="/career-hub/email-signature/laptop" title={t(DEVICES.laptop.title)} subtitle={t(DEVICES.laptop.subtitle)} meta={steps(DEVICES.laptop.steps.length)} seed={11}>
             <LaptopArt />

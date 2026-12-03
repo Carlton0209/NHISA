@@ -19,7 +19,7 @@ function ShareYourStory({ className = '' }: { className?: string }) {
       className={`group flex flex-col overflow-hidden rounded-[1.25rem] bg-accent/[0.08] transition-colors duration-300 hover:bg-accent/[0.14] ${className}`}
     >
       <span className="pic-in block min-h-[10rem] flex-1 overflow-hidden">
-        <img src={PHOTOS.school.src} alt={t(PHOTOS.school.alt)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
+        <img src={PHOTOS['nh-autumn'].src} alt={t(PHOTOS['nh-autumn'].alt)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]" />
       </span>
       <span className="block p-6">
         <span className="block text-[1.0625rem] font-semibold text-white">{t('Are you a Newhouse alum?')}</span>
@@ -251,10 +251,10 @@ export default function Alumni({ path }: { path: string }) {
           />
           <PhotoWall />
         </section>
-        <Topic id="stories" photo="studios" photoBelow title={t('Career Stories & Advice')} intro={t('What each person wishes they’d known.')}>
+        <Topic id="stories" photo="nh-walkway" photoBelow title={t('Career Stories & Advice')} intro={t('What each person wishes they’d known.')}>
           <Stories />
         </Topic>
-        <Topic id="events" photo="hall" photoBelow title={t('Events & Coffee Chats')} intro={t('Small-group chats, open to NHISA members.')}>
+        <Topic id="events" photo="sims" photoBelow title={t('Events & Coffee Chats')} intro={t('Small-group chats, open to NHISA members.')}>
           <Events />
         </Topic>
       </div>

@@ -2,39 +2,39 @@ import type { Resource } from './types';
 
 /**
  * Every resource on the site, keyed by id. Campus Resources and Career Hub
- * pick from it by id, and Career Access lists all of it.
+ * pick from it by id, and the Resource Library lists all of it.
  */
 export const RESOURCES = {
   // ---------- Career services ----------
   cdc: {
     name: 'Newhouse Career Development Center',
     intro: 'Career advising for Newhouse students: résumé and interview help, internships and events.',
-    category: 'Career services',
+    category: 'Career advising',
     url: 'https://newhouse.syracuse.edu/students/career-development-center/',
   },
   'cdc-resources': {
     name: 'Newhouse CDC Resources',
     intro: 'Job listings, résumé guides, interview prep and one-on-one advising.',
-    category: 'Career services',
+    category: 'Career advising',
     url: 'https://resources.newhouse.syr.edu/cdc/',
   },
   'su-career-services': {
     name: 'Syracuse University Career Services',
     intro: 'Career support for every Syracuse University student: coaching, workshops and employer events.',
-    category: 'Career services',
+    category: 'Career advising',
     url: 'https://careerservices.syr.edu/',
   },
   'resume-worksheet': {
     name: 'Role-to-evidence worksheet',
     intro: 'In Part 01 of the Résumé & Cover Letter Toolkit: each requirement, your evidence and a result.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.mhqc3ji1jgqf',
     hideInLibrary: true,
   },
   'resume-tailoring': {
     name: 'Résumé & Cover Letter Toolkit',
     intro: 'Part 03 shows bullets that prove impact; Part 04 covers the cover letter.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit',
     links: [
       { label: 'Part 03: Bullets', url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.hielpa91f65h' },
@@ -45,31 +45,31 @@ export const RESOURCES = {
   'su-resume': {
     name: 'Create a Résumé & Cover Letter',
     intro: 'Guides and templates from Career Services.',
-    category: 'Career services',
+    category: 'Applications & interviews',
     url: 'https://careerservices.syr.edu/channels/create-a-resume-cover-letter/',
   },
   'su-interview': {
     name: 'Prepare for an Interview',
     intro: 'Research the employer, answer common questions, follow up.',
-    category: 'Career services',
+    category: 'Applications & interviews',
     url: 'https://careerservices.syr.edu/channels/prepare-for-an-interview/',
   },
   'su-network': {
     name: 'Network',
     intro: 'Informational interviews, LinkedIn and building relationships.',
-    category: 'Career services',
+    category: 'Profiles & networking',
     url: 'https://careerservices.syr.edu/channels/network/',
   },
   'cdc-interview-guide': {
     name: 'The Interview (CDC guide)',
     intro: 'The CDC’s PDF on preparing, interviewing and following up.',
-    category: 'Career services',
+    category: 'Applications & interviews',
     url: 'https://resources.newhouse.syr.edu/cdc/wp-content/uploads/sites/5/2020/06/The-Interview-8.17-A.pdf',
   },
   weiss: {
     name: 'Weiss Center',
     intro: 'Workshops on AI, influencer marketing and analytics.',
-    category: 'Career services',
+    category: 'Professional development',
     url: 'https://newhouse.syracuse.edu/centers/weiss-center/',
   },
 
@@ -128,56 +128,56 @@ export const RESOURCES = {
   'guide-linkedin': {
     name: 'LinkedIn guide',
     intro: 'Write your headline, About and Experience, and choose a profile photo.',
-    category: 'Guides & toolkits',
+    category: 'Profiles & networking',
     path: '/career-hub/linkedin?section=profile',
   },
   'guide-email-signature': {
     name: 'Email signature guide',
     intro: 'Four steps in Outlook, plus a sample to copy.',
-    category: 'Guides & toolkits',
+    category: 'Profiles & networking',
     path: '/career-hub/email-signature',
   },
   'ai-prompts': {
     name: 'AI prompt for your LinkedIn profile',
     intro: 'Draft a headline and About section from your résumé, without inventing anything.',
-    category: 'Guides & toolkits',
+    category: 'Profiles & networking',
     path: '/career-hub/linkedin?section=prompts',
   },
   'jd-prompt': {
     name: 'AI prompt to analyze a job’s requirements',
     intro: 'Find what a job description asks for most, and what your résumé should show.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     path: '/career-hub?section=applications',
   },
   'guide-networking': {
     name: 'LinkedIn: Networking & outreach',
     intro: 'Start close, personalize, ask to learn, stay in touch.',
-    category: 'Guides & toolkits',
+    category: 'Profiles & networking',
     path: '/career-hub/linkedin?section=networking',
   },
   playbook: {
     name: 'The Job Search Playbook',
     intro: 'NHISA’s six-part workbook, from career focus to an action plan.',
-    category: 'Guides & toolkits',
+    category: 'Job & internship search',
     url: 'https://docs.google.com/document/d/1yoLkWUvhvyt1e5BOxqGNfis9jbZ2F3rVPjnRH14qQh8/edit',
   },
   'semester-checklist': {
     name: 'Semester Checklist',
     intro: 'International Edge’s twelve things to do each semester, from office hours to a weekly plan.',
-    category: 'Guides & toolkits',
+    category: 'Professional development',
     url: 'https://internationaledge.org/semester-checklist',
   },
   // Part 02 of the Résumé Toolkit, "Build a readable résumé", by its heading link.
   'resume-basics': {
     name: 'Résumé basics',
     intro: 'Part 02 of the Résumé Toolkit: what to include, what to leave out, and a clean format.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit#heading=h.xz9939ik7j5n',
   },
   'resume-template': {
     name: 'Bullet-Point Résumé Template',
     intro: 'A Google Doc with Education, Experience, Activities and Skills. Make your own copy and swap in your details.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/1nlD4BGOyKF2vnC1Zhcbd8_jvkRRmIw-OAa-tT0MSCj0/copy',
     links: [
       { label: 'Make a copy', url: 'https://docs.google.com/document/d/1nlD4BGOyKF2vnC1Zhcbd8_jvkRRmIw-OAa-tT0MSCj0/copy' },
@@ -188,20 +188,20 @@ export const RESOURCES = {
   'cdc-sample-resume': {
     name: 'Newhouse Sample Résumé',
     intro: 'A finished one-page résumé from a Newhouse advertising student, with ten notes on why it works.',
-    category: 'Career services',
+    category: 'Applications & interviews',
     url: 'https://resources.newhouse.syr.edu/cdc/wp-content/uploads/sites/5/2026/09/Sofia-Smith-Resume-Template-Website-Version.pdf',
     note: 'A PDF from the Newhouse Career Development Center, to read as a model.',
   },
   'resume-toolkit': {
     name: 'Résumé & Cover Letter Toolkit',
     intro: 'Résumé structure, action verbs and cover letters, with examples.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/16hNXj4SUa4O6NvoiicBevIeECtKgbQAnS0oEtlcFhQE/edit',
   },
   'interview-toolkit': {
     name: 'Interview & Professional Outreach Toolkit',
     intro: 'The STAR method, common questions, outreach and thank-you emails.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/1IQ1jwa-Nu8zZEHobZ5wt5b672_elTzLRhySQK3UIb9M/edit',
   },
 
@@ -216,14 +216,14 @@ export const RESOURCES = {
   'interview-prep': {
     name: 'Interview & Professional Outreach Toolkit',
     intro: 'Parts 01–03: research, “Tell me about yourself” and STAR stories.',
-    category: 'Guides & toolkits',
+    category: 'Applications & interviews',
     url: 'https://docs.google.com/document/d/1IQ1jwa-Nu8zZEHobZ5wt5b672_elTzLRhySQK3UIb9M/edit#heading=h.ktbkg3ughfp',
     hideInLibrary: true,
   },
   'outreach-toolkit': {
     name: 'Interview & Professional Outreach Toolkit',
     intro: 'Part 07: what makes a networking email work, with a rewritten example.',
-    category: 'Guides & toolkits',
+    category: 'Profiles & networking',
     url: 'https://docs.google.com/document/d/1IQ1jwa-Nu8zZEHobZ5wt5b672_elTzLRhySQK3UIb9M/edit#heading=h.lz25mzv4hy40',
     hideInLibrary: true,
   },
@@ -243,13 +243,13 @@ export const RESOURCES = {
   'word-cloud': {
     name: 'Free Word Cloud Generator',
     intro: 'Paste a job description to see which skills come up most.',
-    category: 'AI & practice tools',
+    category: 'Applications & interviews',
     url: 'https://www.freewordcloudgenerator.com/generatewordcloud',
   },
   'iris-photo': {
     name: 'Iris Photo Booth',
     intro: 'A free, self-service headshot for your profiles.',
-    category: 'Career services',
+    category: 'Profiles & networking',
     url: 'https://www.syracuse.edu/campus-life/student-services/career-services/',
   },
 
@@ -257,43 +257,43 @@ export const RESOURCES = {
   cis: {
     name: 'Center for International Services',
     intro: 'The official office for F-1 and J-1 students: advising, travel signatures, work authorization.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/',
   },
   'cis-employment': {
     name: 'Employment & Work Authorization',
     intro: 'The Center for International Services’ official guide to on-campus work, CPT, OPT and other work authorization.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/employment/',
   },
   'cis-status': {
     name: 'Maintaining Your Status',
     intro: 'What to do each semester to keep your F-1 or J-1 status.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/maintaining-status/',
   },
   'cis-cpt': {
     name: 'Curricular Practical Training (CPT)',
     intro: 'Work authorization for internships in your curriculum.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/employment/curricular-practical-training/',
   },
   'cis-opt': {
     name: 'Optional Practical Training (OPT)',
     intro: 'Up to 12 months of work in your field, and when to apply.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/employment/optional-practical-training/',
   },
   'cis-stem': {
     name: 'STEM OPT Extension',
     intro: 'A 24-month OPT extension for eligible STEM degrees.',
-    category: 'International students',
+    category: 'International student support',
     url: 'https://experience.syracuse.edu/intercultural-collective/center-for-international-services/employment/stem-extension/',
   },
   'intl-job-seeking': {
     name: 'Job Seeking for International Students',
     intro: 'Timelines, sponsorship questions and where to look.',
-    category: 'International students',
+    category: 'Job & internship search',
     url: 'https://artsandsciences.syracuse.edu/student-success/international-student-success/job-seeking-for-international-students/',
   },
 

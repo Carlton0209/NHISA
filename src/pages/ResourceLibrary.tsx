@@ -12,12 +12,15 @@ import { plural, rich, t } from '../lib/i18n';
 
 const ALL = Object.entries(RESOURCES as Record<string, Resource>).filter(([, item]) => !item.hideInLibrary);
 
+// In the order of a job search, then the rest of student life.
 const CATEGORIES: Category[] = [
+  'Career advising',
   'Job & internship search',
-  'Career services',
-  'Guides & toolkits',
+  'Applications & interviews',
+  'Profiles & networking',
+  'Professional development',
   'AI & practice tools',
-  'International students',
+  'International student support',
   'Academics',
   'Research',
   'Production & tech',
@@ -27,15 +30,15 @@ const CATEGORIES: Category[] = [
 
 // Where most people start, each a filter with a picture of the place it leads to.
 const STARTS: { category: Category; label: string; photo: PhotoKey }[] = [
-  { category: 'Job & internship search', label: 'Find an internship or job', photo: 'studios' },
-  { category: 'International students', label: 'Visas, CPT and OPT', photo: 'school' },
-  { category: 'Campus life', label: 'Get involved on campus', photo: 'quad' },
+  { category: 'Job & internship search', label: 'Find an internship or job', photo: 'nh1-cantilever' },
+  { category: 'International student support', label: 'Visas, CPT and OPT', photo: 'maxwell' },
+  { category: 'Campus life', label: 'Get involved on campus', photo: 'orange-grove' },
 ];
 
 const scrollBehavior = (): ScrollBehavior => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /** Every resource on the site as one filterable library, after the YC company directory. */
-export default function CareerAccess({ path }: { path: string }) {
+export default function ResourceLibrary({ path }: { path: string }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -77,7 +80,7 @@ export default function CareerAccess({ path }: { path: string }) {
       path={path}
       title={t('The NHISA resource library')}
       meta={t('{resources} resources · {categories} categories', { resources: ALL.length, categories: CATEGORIES.length })}
-      intro={t('Every resource on NHISA, searchable. Jobs shared by alumni will join them soon.')}
+      intro={t('Every resource on NHISA, searchable. Find a specific tool, guide, or campus resource. Jobs shared by alumni will join them soon.')}
     >
       <section aria-labelledby="starts-title" className="mb-20 md:mb-28">
         <h2 id="starts-title" data-reveal className="mb-6 text-[var(--step-lead)] font-medium">{t('Start here')}</h2>
